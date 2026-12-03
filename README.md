@@ -12,43 +12,57 @@ Built and tested with `agent-framework-core` 1.26.0, `agent-framework-openai` 1.
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/), Python 3.13 or later, and `OPENAI_API_KEY` set in your terminal.
+You need Python 3.13 or later and an OpenAI API key. Install the dependencies into a virtual environment,
+set your key, then start the two servers.
 
-### Installing uv on Windows
+### Install
 
-In PowerShell, run the official installer:
+Run these from the repository's folder. `requirements.txt` pins every dependency to a tested version.
+
+On Windows, install Python 3.13 or later from [python.org](https://www.python.org/downloads/) (or
+`winget install Python.Python.3.13`), then in PowerShell:
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-Or install it with WinGet: `winget install --id=astral-sh.uv -e`. Then close PowerShell and open a new
-window, so it finds `uv`, and check it works with `uv --version`.
+If PowerShell refuses to run `Activate.ps1`, allow local scripts once with
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then try again. In Command Prompt, activate with
+`.venv\Scripts\activate.bat` instead.
 
-You don't need to install Python separately: the first `uv run` downloads a Python that fits the project
-if you don't have one. To get it up front, run `uv python install 3.13`.
+On macOS or Linux:
 
-Set your OpenAI key for the current PowerShell window:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Activate the environment in each new terminal you start the app from. To run the tests too, also run
+`python -m pip install -r requirements-dev.txt`.
+
+### Set your OpenAI key
+
+On Windows, for the current PowerShell window:
 
 ```powershell
 $env:OPENAI_API_KEY = "sk-..."
 ```
 
 To keep it for every new window, run `setx OPENAI_API_KEY "sk-..."` once, then open a new window.
-`setx` doesn't change windows that are already open.
+`setx` doesn't change windows that are already open. On macOS or Linux: `export OPENAI_API_KEY=sk-...`.
 
-On macOS or Linux, install uv with `curl -LsSf https://astral.sh/uv/install.sh | sh` (or
-`brew install uv`), and set the key with `export OPENAI_API_KEY=sk-...`.
-
-### Starting the app
+### Start the app
 
 Start the MCP server first, in its own terminal. The harness reads its instructions from it at startup,
-and won't start without it.
+and won't start without it. Then start the harness in a second terminal. Activate the environment in both.
 
 ```bash
-uv run python -m lab_mcp_server         # the MCP server, on http://127.0.0.1:8001/mcp
-uv run python -m harness_lab            # then open http://127.0.0.1:8000
-uv run python -m harness_lab --shell    # also lets the agent request shell commands
+python -m lab_mcp_server         # the MCP server, on http://127.0.0.1:8001/mcp
+python -m harness_lab            # then open http://127.0.0.1:8000
+python -m harness_lab --shell    # also lets the agent request shell commands
 ```
 
 The MCP server reads its skills and instructions when it starts, so restart it after editing them, then
@@ -455,7 +469,7 @@ its compaction threshold too, so `--compaction openai` needs a budget of at leas
 ## Tests
 
 ```bash
-uv run pytest
+python -m pytest
 ```
 
 [`tests/test_mcp.py`](tests/test_mcp.py) doesn't call OpenAI and runs without a key. It covers the MCP server,
@@ -497,4 +511,5 @@ workspace/             Files the agent can use
 tests/test_live.py     End-to-end tests against OpenAI
 tests/test_mcp.py      The MCP server and skill grants, without OpenAI
 tests/test_visuals.py  Charts and the SVG checks, without OpenAI
+requirements.txt       Pinned dependencies (requirements-dev.txt adds the test tools)
 ```

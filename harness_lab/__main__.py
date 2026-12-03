@@ -1,4 +1,4 @@
-"""Run with: uv run python -m harness_lab [--shell] [--port 8000]"""
+"""Run with: python -m harness_lab [--shell] [--port 8000], or the same with uv run in front."""
 
 from __future__ import annotations
 

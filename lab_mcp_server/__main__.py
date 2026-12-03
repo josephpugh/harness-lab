@@ -1,4 +1,4 @@
-"""Run with: uv run python -m lab_mcp_server [--port 8001]"""
+"""Run with: python -m lab_mcp_server [--port 8001], or the same with uv run in front."""
 
 from __future__ import annotations
 

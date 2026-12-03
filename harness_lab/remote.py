@@ -51,7 +51,7 @@ async def _open(target: Any, stack: AsyncExitStack) -> Client:
         return await stack.enter_async_context(Client(target))
     except Exception as exc:
         raise RemoteServerError(
-            f"Couldn't connect to the MCP server at {target}. Start it with: uv run python -m lab_mcp_server"
+            f"Couldn't connect to the MCP server at {target}. Start it with: python -m lab_mcp_server (or uv run python -m lab_mcp_server)"
         ) from exc
 
 
