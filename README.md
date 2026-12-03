@@ -14,6 +14,34 @@ Built and tested with `agent-framework-core` 1.26.0, `agent-framework-openai` 1.
 
 You need [uv](https://docs.astral.sh/uv/), Python 3.13 or later, and `OPENAI_API_KEY` set in your terminal.
 
+### Installing uv on Windows
+
+In PowerShell, run the official installer:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Or install it with WinGet: `winget install --id=astral-sh.uv -e`. Then close PowerShell and open a new
+window, so it finds `uv`, and check it works with `uv --version`.
+
+You don't need to install Python separately: the first `uv run` downloads a Python that fits the project
+if you don't have one. To get it up front, run `uv python install 3.13`.
+
+Set your OpenAI key for the current PowerShell window:
+
+```powershell
+$env:OPENAI_API_KEY = "sk-..."
+```
+
+To keep it for every new window, run `setx OPENAI_API_KEY "sk-..."` once, then open a new window.
+`setx` doesn't change windows that are already open.
+
+On macOS or Linux, install uv with `curl -LsSf https://astral.sh/uv/install.sh | sh` (or
+`brew install uv`), and set the key with `export OPENAI_API_KEY=sk-...`.
+
+### Starting the app
+
 Start the MCP server first, in its own terminal. The harness reads its instructions from it at startup,
 and won't start without it.
 
