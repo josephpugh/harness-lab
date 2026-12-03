@@ -1,0 +1,17 @@
+month,region,product,units,revenue,cost
+2026-01,North,Widget,120,6000,3600
+2026-01,South,Widget,95,4750,2850
+2026-01,North,Gadget,40,4800,3200
+2026-01,South,Gadget,55,6600,4400
+2026-02,North,Widget,132,6600,3960
+2026-02,South,Widget,88,4400,2640
+2026-02,North,Gadget,47,5640,3760
+2026-02,South,Gadget,51,6120,4080
+2026-03,North,Widget,151,7550,4530
+2026-03,South,Widget,70,3500,2100
+2026-03,North,Gadget,58,6960,4640
+2026-03,South,Gadget,49,5880,3920
+2026-04,North,Widget,149,7450,4470
+2026-04,South,Widget,61,3050,1830
+2026-04,North,Gadget,66,7920,5280
+2026-04,South,Gadget,52,6240,4160

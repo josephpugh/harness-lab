@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script>
+  // Before the page draws, so a saved theme never flashes the other one first.
+  {
+    const theme = localStorage.getItem("theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  }
+</script>
+</head>
+<body>
+<aside class="sidebar">
+  <header><h1>Harness Lab</h1><p id="config" class="muted"></p></header>
+  <button id="new-session" class="primary">New session</button>
+  <nav id="sessions" aria-label="Sessions"></nav>
+  <section class="tour">
+    <h2>Feature tour <span id="tour-count" class="muted"></span></h2>
+    <p class="muted">Choose a feature to load its prompt. It's ticked off once the harness really uses it.</p>
+    <div id="tour"></div>
+  </section>
+</aside>
+
+<main>
+  <header class="topbar">
+    <h2 id="title"></h2>
+    <div id="theme" class="segmented" role="group" aria-label="Theme">
+      <button type="button" data-theme="auto" title="Follow the system setting">Auto</button>
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </header>
+  <div id="transcript" class="transcript" aria-live="polite"></div>
+  <div id="error" class="error" role="alert" hidden></div>
+  <div id="approvals"></div>
+  <form id="composer">
+    <textarea id="input" rows="3" aria-label="Message"></textarea>
+    <div class="composer-row">
+      <span id="hint" class="muted"></span>
+      <button type="button" id="stop" hidden>Stop</button>
+      <button id="send" class="primary">Send</button>
+    </div>
+  </form>
+</main>
+
+<aside class="inspector" aria-label="Harness state">
+  <section><h2>Todos <span id="todo-count" class="muted"></span></h2><ul id="todos"></ul></section>
+  <section>
+    <h2>Context</h2>
+    <p id="context-used"></p>
+    <div id="meter" class="meter"><div id="meter-cached"></div><div id="meter-uncached"></div></div>
+    <p id="context" class="muted"></p>
+  </section>
+  <section>
+    <h2>Skills from MCP <span id="skills-count" class="muted"></span></h2>
+    <div id="skills" class="skills"></div>
+    <p class="muted legend">
+      <span><span class="mark in_context">●</span> in context</span>
+      <span><span class="mark waiting">◔</span> awaiting approval</span>
+      <span><span class="mark compacted">◐</span> compacted</span>
+      <span><span class="mark available">○</span> not loaded</span>
+    </p>
+  </section>
+  <section><h2>Session memory</h2><ul id="memory-files"></ul></section>
+  <section><h2>Long-term memory <span id="facts-count" class="muted"></span></h2><ul id="facts"></ul></section>
+  <section><h2>Workspace files</h2><ul id="workspace-files"></ul></section>
+  <section><h2>Background agents</h2><ul id="background"></ul></section>
+  <section><h2>Standing approvals</h2><ul id="rules"></ul></section>
+  <section><h2>Trace</h2><ul id="spans" class="spans"></ul></section>
+  <button id="raw">View saved session state</button>
+</aside>
+
+<dialog id="viewer">
+  <header><h2 id="viewer-title"></h2><form method="dialog"><button>Close</button></form></header>
+  <pre id="viewer-body"></pre>
+</dialog>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
